@@ -48,6 +48,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .ph .cp{border-color:transparent;background:none;color:var(--coraldk);font-weight:700}
 body.pt .cat{display:none!important}body.pt .wrap{grid-template-columns:minmax(0,1fr);max-width:480px}body.pt.lock .tabs{display:none}.lockv{padding:30px 6px;text-align:center}.lockv h2{font-size:22px;margin:0 0 10px;font-weight:800;text-wrap:balance}.lockv p{color:var(--soft);margin:0 0 18px}
 .more{display:none}.cat.mini>*{display:none}.cat.mini>.more{display:flex;width:100%;justify-content:center;min-height:48px;align-items:center;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:700}
+.send{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:0 0 16px}.send h2{font-size:18px;margin:0 0 4px}.send>p{margin:0 0 10px;color:var(--soft);font-size:14px}
+.sch{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.sch span{display:inline-flex;align-items:center;gap:6px;background:var(--coralsoft);border-radius:999px;padding:4px 6px 4px 12px;font-size:14px}.sch select{border:0;background:none;font:inherit;font-weight:700;color:inherit}.sch button{border:0;background:var(--ink);color:var(--app);border-radius:999px;width:22px;height:22px;line-height:22px;padding:0;font-weight:700}
+.send input[type=text]{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--app);padding:0 12px;font-size:16px;margin:0 0 8px}
+.send label{display:flex;gap:8px;align-items:center;font-size:14px;margin:0 0 10px}
+.sbt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sbt button{min-height:46px;border-radius:12px;border:0;font-weight:700;font-size:15px;background:#25d366;color:#fff}.sbt button.rv{background:var(--coralsoft);color:var(--ink)}.sbt button:disabled{opacity:.45}
 .note{font-size:13px;color:var(--soft);margin-top:14px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--app);padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;overflow-wrap:anywhere}
 .toast.on{opacity:1}
@@ -56,7 +61,8 @@ body.pt .cat{display:none!important}body.pt .wrap{grid-template-columns:minmax(0
 <div class="wrap">
 <section class="cat"><button class="more" id="more">Ver todos los programas</button>
 <h1>Programas de ejercicio por articulación</h1>
-<p class="lead">Elige articulación, programa (lesión, prevención o tras cirugía) y fase. Toca una fase para verla en el móvil y usa «Copiar enlace» para mandársela al paciente por WhatsApp: le abre la app directamente en su programa.</p>
+<p class="lead">Elige articulación, programa (lesión, prevención o tras cirugía) y fase. Toca una fase para verla en el móvil y pulsa «+ Enviar» para añadirla al recuadro «Enviar a un paciente» y mandársela por WhatsApp.</p>
+<div class="send" id="send"></div>
 <div class="stats" id="stats"></div>
 <input class="search" id="q" type="search" placeholder="Buscar lesión, cirugía o ejercicio (p. ej. menisco, prevención, prótesis)" aria-label="Buscar patología o ejercicio">
 <div id="cat"></div>
@@ -206,14 +212,41 @@ const isOpen=ql||ps.some(p=>p.id===cur.p);
 return `<details class="joint" ${isOpen?'open':''}><summary><h2>${esc(j.n)}</h2><span>${ps.length} ${ps.length>1?'programas':'programa'}</span></summary>
 ${[['les','Lesiones y dolor'],['prev','Prevención'],['cir','Rehabilitación tras cirugía']].map(([t,lab])=>{const g=ps.filter(p=>(p.tipo||'les')===t);return g.length?`<p class="grp grp-${t}">${lab}</p>`+g.map(p=>`<div class="pat ${p.id===cur.p?'sel':''}"><h3>${esc(p.n)}</h3><p>${esc(p.r)} <span style="white-space:nowrap">· ${p.bib.length} ${p.bib.length>1?'referencias':'referencia'}</span></p><div class="ph">
 ${p.f.map((f,i)=>`<button data-sel="${p.id}" data-f="${i}" class="${p.id===cur.p&&cur.f===i?'on':''}" title="${esc(f.n)} · ${esc(f.w)}">Fase ${i+1} · ${esc(f.w.replace('Semanas','sem.').replace('Semana','sem.'))}</button>`).join('')}
-<button class="cp" data-copy="${p.id}">Copiar enlace</button></div></div>`).join(''):''}).join('')}</details>`}).join('')||'<p class="lead">No hay resultados. Prueba con otra palabra.</p>';
+<button class="cp" data-add="${p.id}">+ Enviar</button></div></div>`).join(''):''}).join('')}</details>`}).join('')||'<p class="lead">No hay resultados. Prueba con otra palabra.</p>';
 }
 document.getElementById('q').addEventListener('input',e=>{q=e.target.value;renderCat()});
 CAT.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
 if(b.dataset.sel){setSel(b.dataset.sel,+b.dataset.f);if(innerWidth<900)document.querySelector('.phone').scrollIntoView({behavior:'smooth'})}
-if(b.dataset.copy){const p=b.dataset.copy,f=p===cur.p?cur.f:0,u=link(p,f);
-const msg=`Hola, te paso tu programa de ejercicios (${P[p].n}, fase ${f+1}): ${u}`;
-try{await navigator.clipboard.writeText(msg);toast('Enlace copiado: pégalo en el WhatsApp del paciente')}catch(err){toast(u)}}});
+if(b.dataset.add){const p=b.dataset.add,f=p===cur.p?cur.f:0;if(!SEL.some(x=>x.p===p&&x.f===f)){SEL.push({p,f});saveSel()}renderSend();toast(P[p].n+' · fase '+(f+1)+' añadido al envío');if(innerWidth<900)SE.scrollIntoView({behavior:'smooth',block:'center'})}});
+
+/* ---------- Enviar por WhatsApp (solo Javi) ---------- */
+const SE=document.getElementById('send');let SEL=[],SNAME='',SINST=true;
+try{SEL=(JSON.parse(localStorage.getItem('jr-send')||'[]')||[]).filter(x=>P[x.p])}catch(e){}
+const saveSel=()=>{try{localStorage.setItem('jr-send',JSON.stringify(SEL))}catch(e){}};
+const shareWA=t=>{if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({text:t}).catch(()=>{})}else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')};
+const joinY=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a[a.length-1];
+function msgEx(){const hi='Hola'+(SNAME.trim()?' '+SNAME.trim().split(' ')[0]:'')+', soy Javi, tu fisio.';
+const G={};SEL.forEach(x=>{(G[x.p]=G[x.p]||[]).push(x.f+1)});
+const list=joinY(Object.entries(G).map(([p,f])=>{f.sort((a,b)=>a-b);return P[p].n.split(' (')[0]+' ('+(f.length>1?'fases '+joinY(f.map(String)):'fase '+f[0])+')'}));
+const mx=Object.values(G).some(f=>f.length>1)?' Puedes ir combinando ejercicios de esas fases, como te he explicado.':'';
+const auto=SEL.every(x=>P[x.p].tipo!=='cir'&&!P[x.p].man);
+const u=location.origin+location.pathname+'#'+SEL.map(x=>x.p+'-f'+(x.f+1)).join('+');
+return SINST?`${hi} Te dejo tus ejercicios: ${list}.${mx} Ábrelo en el móvil y marca cada día lo que hagas; ${auto?'la app te pasará de fase sola cuando completes las semanas':'yo te iré diciendo cuándo pasar de fase'}: ${u}\n\n*Para instalarla como una app (1 minuto):*\n*iPhone:* abre el enlace en Safari, pulsa Compartir (cuadrado con flecha hacia arriba; si no lo ves, pulsa antes ···), elige «Añadir a pantalla de inicio» y pulsa «Añadir».\n*Android:* abre el enlace en Chrome (si se abre dentro de WhatsApp, pulsa ⋮ y «Abrir en Chrome»), pulsa ⋮ y elige «Instalar aplicación» o «Añadir a pantalla de inicio».\n\nDentro de la app tienes estos pasos con dibujos. Después ábrela siempre desde el icono JR.`
+:`${hi} Te dejo tus nuevos ejercicios: ${list}.${mx} Aquí los tienes: ${u}\n\n*Si ya tienes la app JR en el móvil:* mantén pulsado el enlace y elige «Copiar». Abre la app JR desde su icono y pulsa «Añadir ejercicios nuevos», al final de la pantalla.`}
+function msgRev(){return 'Hola'+(SNAME.trim()?' '+SNAME.trim().split(' ')[0]:'')+', soy Javi, tu fisio. Muchas gracias por confiar en mí durante el tratamiento.\n\nSi estás contento, me ayudarías mucho dejando una reseña en Google. Solo te lleva un minuto y sirve para que otras personas me encuentren:\nhttps://www.javiruizfisio.es/resena\n\n¡Gracias!'}
+function renderSend(){if(!ADMIN){SE.remove();return}
+SE.innerHTML=`<h2>Enviar a un paciente</h2><p>${SEL.length?'Elige la fase de cada programa y envíalo por WhatsApp.':'Pulsa «+ Enviar» en los programas de abajo para añadirlos.'}</p>
+<div class="sch">${SEL.map((x,i)=>`<span>${esc(P[x.p].n)} <select data-sf="${i}" aria-label="Fase">${P[x.p].f.map((_,k)=>`<option value="${k}" ${k===x.f?'selected':''}>fase ${k+1}</option>`).join('')}</select><button data-sx="${i}" aria-label="Quitar">×</button></span>`).join('')}</div>
+<input type="text" id="sname" placeholder="Nombre del paciente (opcional)" value="${esc(SNAME)}" autocomplete="off">
+<label><input type="checkbox" id="sinst" ${SINST?'checked':''}> Incluir cómo instalar la app</label>
+<div class="sbt"><button data-sgo="ex" ${SEL.length?'':'disabled'}>Enviar ejercicios</button><button class="rv" data-sgo="rv">Pedir reseña</button></div>`}
+SE.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.sx!=null){SEL.splice(+b.dataset.sx,1);saveSel();renderSend();return}
+if(b.dataset.sgo==='ex'&&SEL.length){shareWA(msgEx());return}
+if(b.dataset.sgo==='rv'){shareWA(msgRev())}});
+SE.addEventListener('change',e=>{const s=e.target;if(s.dataset.sf!=null){SEL[+s.dataset.sf].f=+s.value;saveSel()}if(s.id==='sinst')SINST=s.checked});
+SE.addEventListener('input',e=>{if(e.target.id==='sname')SNAME=e.target.value});
+renderSend();
 
 /* ---------- App del paciente ---------- */
 const pat=()=>P[cur.p],fase=()=>pat().f[cur.f];
