@@ -53,6 +53,18 @@ body.pt .cat{display:none!important}body.pt .wrap{grid-template-columns:minmax(0
 .send input[type=text]{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--app);padding:0 12px;font-size:16px;margin:0 0 8px}
 .send label{display:flex;gap:8px;align-items:center;font-size:14px;margin:0 0 10px}
 .sbt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sbt button{min-height:46px;border-radius:12px;border:0;font-weight:700;font-size:15px;background:#25d366;color:#fff}.sbt button.rv{background:var(--coralsoft);color:var(--ink)}.sbt button:disabled{opacity:.45}
+.pz{animation:pz 1.1s ease-in-out infinite}@keyframes pz{50%{stroke-width:7;opacity:.5}}
+body.wzon{overflow:hidden}#wz{position:fixed;inset:0;z-index:100;background:var(--bg);overflow:auto;-webkit-overflow-scrolling:touch}
+.wzc{max-width:440px;margin:0 auto;padding:14px 18px 120px}.wzh{display:flex;align-items:center;gap:10px;margin-bottom:10px}.wzh b{flex:1;font-size:17px}.wzh button{border:0;background:var(--card);width:36px;height:36px;border-radius:50%;font-size:22px;line-height:1;color:var(--ink)}
+.wzdots{display:flex;gap:6px;justify-content:center;margin:4px 0 6px}.wzdots i{width:28px;height:6px;border-radius:3px;background:var(--line)}.wzdots i.on{background:var(--coral)}.wzdots i.ok{background:var(--coraldk);opacity:.5}
+.wzn{text-align:center;color:var(--soft);font-size:13px;margin:0}.wzt{font-size:20px;line-height:1.35;text-align:center;margin:6px 0 12px;text-wrap:balance}.wzt b{color:var(--coraldk)}
+.wzc.tr .wzh{padding-right:64px}.wzi svg{display:block;width:min(56vw,230px);height:auto;margin:0 auto}
+.wznav{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;margin-top:16px}.wznav .btn{justify-content:center;min-height:52px;font-size:16px}
+.wzbig{width:100%;justify-content:center;min-height:56px;font-size:18px;margin:0 0 6px}
+.wzs{text-align:center;font-size:14px;color:var(--soft);margin:14px 0 0}.lnk{border:0;background:none;color:var(--coraldk);font:inherit;font-weight:700;text-decoration:underline;padding:4px}.wzskip{display:block;margin:6px auto 0;color:var(--soft);font-weight:500}
+.wza{position:fixed;z-index:101;color:var(--coral);display:flex;flex-direction:column;align-items:center;font-weight:800;font-size:14px;pointer-events:none;animation:wzb .9s ease-in-out infinite}.wza svg{width:44px;height:44px}
+.wza-br{right:4px;bottom:0}.wza-bc{left:50%;bottom:0;margin-left:-40px;width:80px}.wza-bc span{display:none}.wza-tr{right:2px;top:0;flex-direction:column-reverse}.wza-tr svg{transform:rotate(180deg)}
+@keyframes wzb{50%{transform:translateY(8px)}}.wza-tr{animation-name:wzt}@keyframes wzt{50%{transform:translateY(-8px)}}
 .note{font-size:13px;color:var(--soft);margin-top:14px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--app);padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;overflow-wrap:anywhere}
 .toast.on{opacity:1}
@@ -231,7 +243,7 @@ const list=joinY(Object.entries(G).map(([p,f])=>{f.sort((a,b)=>a-b);return P[p].
 const mx=Object.values(G).some(f=>f.length>1)?' Puedes ir combinando ejercicios de esas fases, como te he explicado.':'';
 const auto=SEL.every(x=>P[x.p].tipo!=='cir'&&!P[x.p].man);
 const u=location.origin+location.pathname+'#'+SEL.map(x=>x.p+'-f'+(x.f+1)).join('+');
-return SINST?`${hi} Te dejo tus ejercicios: ${list}.${mx} Ábrelo en el móvil y marca cada día lo que hagas; ${auto?'la app te pasará de fase sola cuando completes las semanas':'yo te iré diciendo cuándo pasar de fase'}: ${u}\n\n*Para instalarla como una app (1 minuto):*\n*iPhone:* abre el enlace en Safari, pulsa Compartir (cuadrado con flecha hacia arriba; si no lo ves, pulsa antes ···), elige «Añadir a pantalla de inicio» y pulsa «Añadir».\n*Android:* abre el enlace en Chrome (si se abre dentro de WhatsApp, pulsa ⋮ y «Abrir en Chrome»), pulsa ⋮ y elige «Instalar aplicación» o «Añadir a pantalla de inicio».\n\nDentro de la app tienes estos pasos con dibujos. Después ábrela siempre desde el icono JR.`
+return SINST?`${hi} Te dejo tus ejercicios: ${list}.${mx} Ábrelo en el móvil y marca cada día lo que hagas; ${auto?'la app te pasará de fase sola cuando completes las semanas':'yo te iré diciendo cuándo pasar de fase'}: ${u}\n\n*Al abrir el enlace te saldrán unos dibujos que te explican, paso a paso, cómo instalar la app en tu móvil (1 minuto).* Después ábrela siempre desde el icono JR.`
 :`${hi} Te dejo tus nuevos ejercicios: ${list}.${mx} Aquí los tienes: ${u}\n\n*Si ya tienes la app JR en el móvil:* mantén pulsado el enlace y elige «Copiar». Abre la app JR desde su icono y pulsa «Añadir ejercicios nuevos», al final de la pantalla.`}
 function msgRev(){return 'Hola'+(SNAME.trim()?' '+SNAME.trim().split(' ')[0]:'')+', soy Javi, tu fisio. Muchas gracias por confiar en mí durante el tratamiento.\n\nSi estás contento, me ayudarías mucho dejando una reseña en Google. Solo te lleva un minuto y sirve para que otras personas me encuentren:\nhttps://www.javiruizfisio.es/resena\n\n¡Gracias!'}
 function renderSend(){if(!ADMIN){SE.remove();return}
@@ -336,34 +348,86 @@ sv.innerHTML=g};
 new ResizeObserver(draw).observe(sv);
 }
 /* ---------- Guía de instalación con dibujos ---------- */
-let igOs=/iphone|ipad|ipod/i.test(navigator.userAgent)?'ios':/android/i.test(navigator.userAgent)?'and':'ios';
+/* ---------- Instalación guiada con dibujos ---------- */
+const UA=navigator.userAgent;
+const IS_IOS=/iphone|ipad|ipod/i.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1);
+const IS_AND=/android/i.test(UA);
+function detectFlow(){
+if(IS_IOS){if(/Instagram|FBAN|FBAV|Line\//.test(UA))return 'iosapp';if(/CriOS/.test(UA))return 'crios';if(/FxiOS|EdgiOS|OPiOS/.test(UA))return 'iosapp';
+const v=+((UA.match(/Version\/(\d+)/)||[])[1]||0);return v&&v<26?'ios18':'ios26'}
+if(IS_AND){if(/SamsungBrowser/.test(UA))return 'samsung';if(/; wv\)|Instagram|FBAN|FBAV/.test(UA))return 'andapp';return 'chrome'}
+return 'ios26'}
+let igOs=IS_AND?'and':'ios';
 const isApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-function ph(inner){return `<svg viewBox="0 0 86 150" aria-hidden="true"><rect x="3" y="2" width="80" height="146" rx="14" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"/><rect x="33" y="8" width="20" height="5" rx="2.5" fill="var(--ink)" opacity=".5"/>${inner}</svg>`}
-const hl=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="none" stroke="var(--coral)" stroke-width="3"/>`;
-const lines=(y,n=4)=>Array.from({length:n},(_,i)=>`<rect x="14" y="${y+i*10}" width="${58-(i%2)*16}" height="5" rx="2.5" fill="var(--line)"/>`).join('');
-const shareI=(x,y)=>`<g transform="translate(${x} ${y})" stroke="var(--ink)" stroke-width="2" fill="none" stroke-linecap="round"><rect x="-6" y="-2" width="12" height="12" rx="2"/><path d="M0 4V-9M-4 -5L0 -9 4 -5"/></g>`;
-const dots=(x,y,v)=>v?`<g fill="var(--ink)"><circle cx="${x}" cy="${y-6}" r="2"/><circle cx="${x}" cy="${y}" r="2"/><circle cx="${x}" cy="${y+6}" r="2"/></g>`:`<g fill="var(--ink)"><circle cx="${x-6}" cy="${y}" r="2"/><circle cx="${x}" cy="${y}" r="2"/><circle cx="${x+6}" cy="${y}" r="2"/></g>`;
-const menu=(y,items,on)=>`<rect x="10" y="${y}" width="66" height="${items.length*16+8}" rx="8" fill="var(--bg)" stroke="var(--line)"/>`+items.map((t,i)=>`<text x="16" y="${y+16+i*16}" font-size="6.6" font-weight="${i===on?800:500}" fill="var(--ink)">${t}</text>`).join('')+hl(12,y+5+on*16,62,16);
-const app=`<rect x="14" y="22" width="58" height="16" rx="5" fill="var(--coral)"/><text x="43" y="33" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">Tus ejercicios</text>${lines(48,6)}`;
-const IG={
-ios:[
-[ph(`<rect x="10" y="20" width="66" height="26" rx="8" fill="#25d366" opacity=".25"/>${lines(26,2)}<text x="14" y="58" font-size="6.3" fill="var(--coraldk)" font-weight="700" text-decoration="underline">javiruizfisio-app…</text>${hl(10,49,66,13)}`),'Pulsa el <b>enlace</b> que te he enviado por WhatsApp. Se abrirá en <b>Safari</b>.'],
-[ph(app+`<rect x="3" y="124" width="80" height="24" rx="0" fill="var(--bg)"/>${shareI(30,136)}${dots(62,136,0)}${hl(20,125,20,22)}${hl(52,125,20,22)}`),'Abajo, pulsa el botón <b>Compartir</b> (cuadrado con flecha hacia arriba). Si no lo ves, pulsa primero <b>···</b>.'],
-[ph(app+menu(74,['Copiar','Favoritos','Pantalla de inicio'],2)),'Desliza hacia abajo y pulsa <b>«Añadir a pantalla de inicio»</b>.'],
-[ph(`<text x="10" y="30" font-size="6.5" fill="var(--soft)">Cancelar</text><text x="74" y="30" text-anchor="end" font-size="7" font-weight="800" fill="var(--coraldk)">Añadir</text>${hl(48,20,30,15)}<rect x="14" y="44" width="22" height="22" rx="6" fill="var(--ink)"/><text x="25" y="59" text-anchor="middle" font-size="9" font-weight="800" fill="var(--app)">JR</text><text x="42" y="58" font-size="8" fill="var(--ink)">Ejercicios</text>`),'Arriba a la derecha pulsa <b>«Añadir»</b>. Ya tienes el icono <b>JR</b> en tu pantalla.']
-],
-and:[
-[ph(`<rect x="3" y="15" width="80" height="18" fill="var(--bg)"/><text x="10" y="27" font-size="6" fill="var(--soft)">javiruizfisio…</text>${dots(72,24,1)}${hl(63,15,18,18)}${menu(38,['Abrir en Chrome','Copiar enlace'],0)}`),'Si se abre dentro de WhatsApp, pulsa <b>⋮</b> arriba a la derecha y elige <b>«Abrir en Chrome»</b>.'],
-[ph(`<rect x="3" y="15" width="80" height="18" fill="var(--bg)"/><rect x="10" y="19" width="50" height="10" rx="5" fill="var(--line)"/>${dots(72,24,1)}${hl(63,15,18,18)}`+`<g transform="translate(0 20)">${app}</g>`),'En Chrome, pulsa los <b>tres puntos ⋮</b> de arriba a la derecha.'],
-[ph(app+menu(66,['Nueva pestaña','Historial','Instalar app'],2)),'Pulsa <b>«Instalar aplicación»</b> o <b>«Añadir a pantalla de inicio»</b>.'],
-[ph(`<rect x="10" y="50" width="66" height="50" rx="8" fill="var(--bg)" stroke="var(--line)"/><text x="16" y="66" font-size="7" font-weight="800" fill="var(--ink)">¿Instalar app?</text><text x="70" y="90" text-anchor="end" font-size="7" font-weight="800" fill="var(--coraldk)">Instalar</text>${hl(36,80,38,15)}`),'Confirma pulsando <b>«Instalar»</b>. Ya tienes el icono <b>JR</b> en tu pantalla.']
-]};
+/* dibujos */
+const ring=(x,y,r=11)=>`<circle class="pz" cx="${x}" cy="${y}" r="${r}" fill="none" stroke="var(--coral)" stroke-width="3.5"/>`;
+const box=(x,y,w,h)=>`<rect class="pz" x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="none" stroke="var(--coral)" stroke-width="3.5"/>`;
+const tx=(x,y,t,s=7,w=500,a='start',c='var(--ink)')=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="${w}" text-anchor="${a}" fill="${c}">${t}</text>`;
+const pgc=(y=22)=>`<rect x="14" y="${y}" width="92" height="20" rx="6" fill="var(--coral)"/>${tx(60,y+13.5,'Tus ejercicios',8.5,800,'middle','#fff')}`+[0,1,2,3,4,5,6].map(i=>`<rect x="14" y="${y+28+i*15}" width="92" height="11" rx="4" fill="var(--line)"/>`).join('');
+const phone=(inner)=>`<svg viewBox="0 0 120 230" aria-hidden="true"><rect x="2" y="2" width="116" height="226" rx="18" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/><rect x="45" y="7" width="30" height="6" rx="3" fill="var(--ink)" opacity=".6"/>${inner}</svg>`;
+const dim=`<rect x="4" y="4" width="112" height="222" rx="16" fill="#000" opacity=".28"/>`;
+const bar26=(h)=>`<rect x="9" y="197" width="102" height="20" rx="10" fill="var(--bg)" stroke="var(--line)"/>${tx(17,211,'‹',12,500)}${tx(58,210,'javiruizfisio.es',6.5,500,'middle','var(--soft)')}<g fill="var(--ink)"><circle cx="96" cy="207" r="1.8"/><circle cx="101" cy="207" r="1.8"/><circle cx="106" cy="207" r="1.8"/></g>${h?ring(101,207,10):''}`;
+const shareIco=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" stroke="var(--ink)" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-4 -2h-2v10h12V-2h-2"/><path d="M0 4V-8M-3.5 -4.5L0 -8 3.5 -4.5"/></g>`;
+const bar18=(h)=>`<rect x="12" y="180" width="96" height="11" rx="5" fill="var(--bg)"/>${tx(60,188,'javiruizfisio.es',6,500,'middle','var(--soft)')}<rect x="4" y="194" width="112" height="30" fill="var(--bg)"/>${tx(18,213,'‹',13)}${tx(38,213,'›',13,500,'start','var(--line)')}${shareIco(60,208)}<rect x="76" y="202" width="11" height="10" rx="2" fill="none" stroke="var(--ink)" stroke-width="1.6"/><rect x="96" y="201" width="10" height="10" rx="2" fill="none" stroke="var(--ink)" stroke-width="1.6"/>${h?ring(60,207,12):''}`;
+const rows=(y,items,on,x=12,w=96)=>`<rect x="${x}" y="${y}" width="${w}" height="${items.length*17+6}" rx="9" fill="var(--card)" stroke="var(--line)"/>`+items.map((t,i)=>tx(x+8,y+15+i*17,t,6.8,i===on?800:500)+(i<items.length-1?`<rect x="${x+6}" y="${y+20+i*17}" width="${w-12}" height=".6" fill="var(--line)"/>`:'')).join('')+box(x+2,y+4+on*17,w-4,17);
+const addHome=`<rect x="4" y="80" width="112" height="146" rx="14" fill="var(--bg)"/><rect x="50" y="85" width="20" height="3" rx="1.5" fill="var(--line)"/><rect x="12" y="94" width="14" height="14" rx="3" fill="var(--ink)"/>${tx(19,104,'JR',6,800,'middle','var(--app)')}${tx(31,100,'Tus ejercicios',6.5,700)}${tx(31,108,'javiruizfisio.es',5.5,500,'start','var(--soft)')}`+[0,1,2,3].map(i=>`<circle cx="${22+i*25}" cy="124" r="8" fill="var(--line)"/>`).join('')+rows(140,['Copiar','Añadir a favoritos','Añadir a pantalla de inicio','Buscar en la página'],2,8,104);
+const addDlg=(toggle)=>`${tx(12,30,'Cancelar',7,500,'start','var(--soft)')}${tx(108,30,'Añadir',7.5,800,'end','#0a7cff')}${box(79,20,35,14)}<rect x="12" y="44" width="96" height="34" rx="8" fill="var(--bg)"/><rect x="18" y="50" width="22" height="22" rx="5" fill="var(--ink)"/>${tx(29,64,'JR',8,800,'middle','var(--app)')}${tx(46,60,'JR Fisioterapia',7,700)}${tx(46,70,'javiruizfisio.es',5.5,500,'start','var(--soft)')}`+(toggle?`<rect x="12" y="86" width="96" height="20" rx="8" fill="var(--bg)"/>${tx(18,99,'Abrir como app web',6.5,600)}<rect x="88" y="90" width="16" height="10" rx="5" fill="#34c759"/><circle cx="99" cy="95" r="4" fill="#fff"/>`:'');
+const home=`<rect x="4" y="4" width="112" height="222" rx="16" fill="var(--line)"/>`+[0,1,2,3].flatMap(r=>[0,1,2,3].map(c=>{const x=14+c*25,y=24+r*30;return (r===2&&c===1)?`<rect x="${x}" y="${y}" width="18" height="18" rx="5" fill="var(--ink)"/>${tx(x+9,y+12,'JR',7,800,'middle','var(--app)')}${tx(x+9,y+25,'JR Fisio',4.6,600,'middle')}${box(x-3,y-3,24,31)}`:`<rect x="${x}" y="${y}" width="18" height="18" rx="5" fill="var(--card)" opacity=".8"/>`})).join('');
+const andTop=(h,t='javiruizfisio.es')=>`<rect x="4" y="16" width="112" height="20" fill="var(--bg)"/><rect x="10" y="20" width="84" height="12" rx="6" fill="var(--card)"/>${tx(16,28.5,t,6,500,'start','var(--soft)')}<g fill="var(--ink)"><circle cx="106" cy="21" r="1.7"/><circle cx="106" cy="26" r="1.7"/><circle cx="106" cy="31" r="1.7"/></g>${h?ring(106,26,9):''}`;
+const andDlg=`${dim}<rect x="14" y="80" width="92" height="66" rx="12" fill="var(--card)"/>${tx(22,96,'¿Instalar aplicación?',7.2,800)}<rect x="22" y="104" width="16" height="16" rx="4" fill="var(--ink)"/>${tx(30,115,'JR',6,800,'middle','var(--app)')}${tx(43,115,'JR Fisioterapia',6.5,600)}${tx(56,138,'Cancelar',6.5,600,'middle','var(--soft)')}${tx(91,138,'Instalar',7,800,'middle','#1a73e8')}${box(75,129,32,14)}`;
+const samBar=(h)=>`<rect x="4" y="198" width="112" height="26" fill="var(--bg)"/>${tx(16,215,'‹',12)}${tx(34,215,'›',12)}<g transform="translate(58 210)" fill="none" stroke="var(--ink)" stroke-width="1.6"><path d="M-4 1l4-4 4 4v5h-8z"/></g><rect x="76" y="204" width="10" height="10" rx="2" fill="none" stroke="var(--ink)" stroke-width="1.6"/><g stroke="var(--ink)" stroke-width="1.8"><path d="M98 205h10M98 209h10M98 213h10"/></g>${h?ring(103,209,10):''}`;
+const SF={
+ios26:[
+['Abajo a la derecha, pulsa los <b>tres puntitos ···</b>',phone(pgc()+bar26(1)),'br'],
+['Pulsa <b>«Compartir»</b>',phone(pgc()+dim+rows(118,['Compartir','Añadir a favoritos','Nueva pestaña'],0,40,70)+bar26(0))],
+['Pulsa <b>«Añadir a pantalla de inicio»</b>. Si no lo ves, desliza la lista hacia arriba.',phone(pgc()+dim+addHome)],
+['Deja activado «Abrir como app web» y pulsa <b>«Añadir»</b>, arriba a la derecha',phone(addDlg(1))]],
+ios18:[
+['Abajo en el centro, pulsa el botón <b>Compartir</b> (cuadrado con flecha hacia arriba)',phone(pgc()+bar18(1)),'bc'],
+['Desliza hacia arriba y pulsa <b>«Añadir a pantalla de inicio»</b>',phone(pgc()+dim+addHome)],
+['Arriba a la derecha, pulsa <b>«Añadir»</b>',phone(addDlg(0))]],
+crios:[
+['Arriba, en la barra de la dirección, pulsa el botón <b>Compartir</b>',phone(`<rect x="4" y="16" width="112" height="20" fill="var(--bg)"/><rect x="10" y="20" width="84" height="12" rx="6" fill="var(--card)"/>${tx(16,28.5,'javiruizfisio.es',6,500,'start','var(--soft)')}${shareIco(105,27,.8)}${ring(105,26,9)}`+pgc(44)),'tr'],
+['Pulsa <b>«Añadir a pantalla de inicio»</b>',phone(pgc()+dim+addHome)],
+['Pulsa <b>«Añadir»</b>, arriba a la derecha',phone(addDlg(0))]],
+iosapp:[
+['Este enlace se ha abierto dentro de otra app. Pulsa <b>···</b> o el icono de la <b>brújula</b> y elige <b>«Abrir en Safari»</b>. Después sigue estos mismos pasos.',phone(pgc()+dim+rows(140,['Abrir en Safari','Copiar enlace'],0,30,80))]],
+chrome:[
+['Arriba a la derecha, pulsa los <b>tres puntos ⋮</b>',phone(andTop(1)+pgc(44)),'tr'],
+['Pulsa <b>«Instalar aplicación»</b> o <b>«Añadir a pantalla de inicio»</b>',phone(andTop(0)+pgc(44)+rows(38,['Nueva pestaña','Historial','Descargas','Instalar aplicación'],3,36,78))],
+['Pulsa <b>«Instalar»</b>',phone(andTop(0)+pgc(44)+andDlg)]],
+andapp:[
+['Este enlace se ha abierto dentro de WhatsApp. Arriba a la derecha pulsa <b>⋮</b> y elige <b>«Abrir en Chrome»</b>',phone(andTop(1,'JR Fisioterapia')+pgc(44)+rows(38,['Abrir en Chrome','Copiar enlace'],0,36,78)),'tr']],
+samsung:[
+['Abajo a la derecha, pulsa el <b>menú ≡</b>',phone(pgc()+samBar(1)),'br'],
+['Pulsa <b>«Añadir página a»</b> y después <b>«Pantalla de inicio»</b>',phone(pgc()+dim+rows(120,['Favoritos','Añadir página a','Descargas'],1,30,80)+samBar(0))],
+['Pulsa <b>«Añadir»</b>',phone(pgc()+andDlg.replace('Instalar','Añadir').replace('¿Instalar aplicación?','Añadir a inicio'))]]};
+const DONE=['¡Listo! Ya tienes el icono <b>JR</b> en tu pantalla. <b>Ábrela siempre desde ahí</b>: así se guarda todo lo que haces.',phone(home)];
+function wzSteps(f){let s=SF[f]||SF.ios26;if(f==='iosapp')s=s.concat(SF.ios26);if(f==='andapp')s=s.concat(SF.chrome);return s.concat([DONE])}
+let WZ=null;
+function wzOpen(force){if(isApp()&&!force)return;WZ={f:igOs==='and'?(IS_AND?detectFlow():'chrome'):(IS_IOS?detectFlow():'ios26'),i:0};wzRender()}
+function wzClose(){WZ=null;const el=document.getElementById('wz');if(el)el.remove();document.body.classList.remove('wzon')}
+function wzRender(){let el=document.getElementById('wz');if(!el){el=document.createElement('div');el.id='wz';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');document.body.appendChild(el)}
+document.body.classList.add('wzon');
+const st=wzSteps(WZ.f),i=Math.min(WZ.i,st.length-1),[t,img,arrow]=st[i],last=i===st.length-1;
+const quick=i===0&&installEvt&&IS_AND;
+el.innerHTML=`<div class="wzc${arrow==="tr"&&i===0?" tr":""}"><div class="wzh"><b>Instala tu app de ejercicios</b><button data-wzx="1" aria-label="Cerrar">×</button></div>
+${quick?`<p class="wzt">Pulsa este botón y luego <b>«Instalar»</b>:</p><button class="btn wzbig" data-install="1">Instalar la app</button><p class="wzs">¿No funciona? Sigue los dibujos:</p>`:''}
+<div class="wzdots">${st.map((_,k)=>`<i class="${k===i?'on':k<i?'ok':''}"></i>`).join('')}</div>
+<p class="wzn">${last?'':'Paso '+(i+1)+' de '+(st.length-1)}</p>
+<p class="wzt">${t}</p><div class="wzi">${img}</div>
+<div class="wznav">${i>0?`<button class="btn ghost" data-wzp="1">Atrás</button>`:'<span></span>'}${last?`<button class="btn" data-wzx="1">Ver mis ejercicios</button>`:`<button class="btn" data-wzn="1">Hecho, siguiente</button>`}</div>
+${i===0?`<p class="wzs">¿No coincide con tu móvil? <button class="lnk" data-wzos="ios">Es un iPhone</button> · <button class="lnk" data-wzos="and">Es un Android</button></p><button class="lnk wzskip" data-wzx="1">Ahora no, ver mis ejercicios</button>`:''}</div>
+${arrow&&i===0?`<div class="wza wza-${arrow}" aria-hidden="true"><span>${arrow==='tr'?'Aquí arriba':'Aquí abajo'}</span><svg viewBox="0 0 40 40"><path d="M20 4v28M8 21l12 13 12-13" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`:''}`}
+document.addEventListener('click',e=>{const b=e.target.closest('#wz button');if(!b||!WZ)return;
+if(b.dataset.wzx){try{sessionStorage.setItem('jr-wz','1')}catch(_){}wzClose();return}
+if(b.dataset.wzn){WZ.i++;wzRender();return}
+if(b.dataset.wzp){WZ.i=Math.max(0,WZ.i-1);wzRender();return}
+if(b.dataset.wzos){igOs=b.dataset.wzos;WZ={f:igOs==='and'?(IS_AND?detectFlow():'chrome'):(IS_IOS?detectFlow():'ios26'),i:0};wzRender();return}
+if(b.dataset.install&&installEvt){installEvt.prompt();installEvt.userChoice.then(r=>{installEvt=null;if(r&&r.outcome==='accepted'){WZ.i=wzSteps(WZ.f).length-1}wzRender()}).catch(()=>{})}});
 function installGuide(full){if(isApp())return '';if(!full&&ST.igx)return '';
-return `<div class="card ig" id="instalar"><h4>Instala la app en tu móvil (1 minuto)</h4><p class="muted" style="font-size:14px;margin:-4px 0 6px">Tendrás tus ejercicios en la pantalla de inicio, como una app más, y se guardará lo que vayas haciendo.</p>
-${installEvt?`<button class="btn" data-install="1" style="width:100%;justify-content:center;margin:6px 0 10px">Instalar ahora</button><p class="muted" style="font-size:13px;margin:0 0 6px">¿No funciona el botón? Sigue estos pasos:</p>`:''}
-<div class="ost" role="group" aria-label="Tipo de móvil"><button data-igos="ios" aria-pressed="${igOs==='ios'}">iPhone</button><button data-igos="and" aria-pressed="${igOs==='and'}">Android</button></div>
-<ol>${IG[igOs].map(([img,t],i)=>`<li>${img}<p><span class="nm">${i+1}</span>${t}</p></li>`).join('')}</ol>
-<p class="muted" style="font-size:13px;margin:12px 0 0">Después, abre siempre la app desde el icono <b>JR</b>.</p>
+return `<div class="card ig" id="instalar"><h4>Instala la app en tu móvil (1 minuto)</h4><p class="muted" style="font-size:14px;margin:-4px 0 10px">Tendrás tus ejercicios en la pantalla de inicio, como una app más, y se guardará lo que vayas haciendo.</p>
+<button class="btn" data-wzo="1" style="width:100%;justify-content:center">Instalar paso a paso, con dibujos</button>
 ${full?'':`<button class="x" data-igx="1">Ya la tengo instalada / ocultar</button>`}</div>`}
 /* ---------- Varios programas y paso de fase automático ---------- */
 function doneToday(x){const s=ST[x.p+'-f'+(x.f+1)+'-'+new Date().toLocaleDateString('es-ES')];if(!s||!s.done)return false;const ex=P[x.p].f[x.f].e;return ex.filter(e=>s.done[e.id]).length>=Math.ceil(ex.length/2)}
@@ -406,7 +470,7 @@ return L.join('\r\n')}
 function cita(){
 V.innerHTML=`<p class="h3">Tu próxima cita</p><p class="sub">One VM Salud · Avenida Alcoy 7B, El Campello</p>
 <div class="card"><h4>¿Quieres pedir o cambiar una cita?</h4><p class="muted" style="margin-bottom:12px">Escríbeme y te respondo lo antes posible.</p>
-<a class="btn" href="${wa('Hola Javi, quería pedir/cambiar una cita.')}" target="_blank" rel="noopener">Escribir por WhatsApp</a><p class="muted" style="margin-top:10px">Tel. 659 531 632</p></div>
+<a class="btn" href="${wa('Hola Javi, quería pedir/cambiar una cita.')}" target="_blank" rel="noopener">Escribir por WhatsApp</a><p class="muted" style="margin-top:10px">Tel. 747 027 385</p></div>
 <div class="card"><h4>Horario de consulta</h4><div class="kv"><span>Lunes a viernes</span><b>8:00 – 14:00</b></div><div class="kv"><span>Martes y jueves</span><b>17:00 – 21:00</b></div></div>
 <div class="card"><h4>Sesión</h4><p>45 € todo incluido: valoración, ecografía y las técnicas que necesites.</p></div>`;
 }
@@ -426,6 +490,7 @@ V.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;c
 if(t.dataset.rday!=null){const r=ST.rem,i=+t.dataset.rday;r.d=r.d.includes(i)?r.d.filter(v=>v!==i):[...r.d,i].sort();if(!r.d.length)r.d=[i];save();t.setAttribute('aria-pressed',r.d.includes(i));return}
 if(t.dataset.ics){if(!ST.rem.d.length)return;const b=new Blob([makeIcs()],{type:'text/calendar'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='recordatorio-ejercicios.ics';document.body.appendChild(a);a.click();a.remove();toast('Abre el archivo para añadirlo a tu calendario');return}
 if(t.dataset.gcal){const x=remindText(),s0=firstDate(),e=new Date(s0.getTime()+20*60000),u='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(x.t)+'&details='+encodeURIComponent(x.d)+'&dates='+icsD(s0)+'/'+icsD(e)+'&ctz=Europe/Madrid&recur='+encodeURIComponent('RRULE:FREQ=WEEKLY;BYDAY='+ST.rem.d.map(i=>RR[i]).join(',')+';COUNT='+ST.rem.d.length*12);open_(u);return}
+if(t.dataset.wzo){wzOpen(1);return}
 if(t.dataset.install){if(installEvt){installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;render()})}return}
 if(t.dataset.pi!=null){ST.pi=+t.dataset.pi;const x=ST.plan[ST.pi];cur={p:x.p,f:x.f};save();open=null;stopTimer();renderCat();render();scrollTo({top:0,behavior:'smooth'});return}
 if(t.dataset.adv){doAdvance();return}
@@ -454,6 +519,7 @@ if(LOCK){document.body.classList.add('lock');const tm=document.getElementById('t
 document.getElementById('more').addEventListener('click',()=>CATS.classList.remove('mini'));
 window.__t={get cur(){return cur},get ST(){return ST},P,durW,d0,DAY,save};
 if(LOCK){V.innerHTML=`<div class="lockv"><h2>Abre el enlace de tus ejercicios</h2><p>Javi te ha enviado por WhatsApp un enlace con tu programa. Ábrelo desde ese mensaje y, después, añade la app a tu pantalla de inicio desde ahí.</p><a class="btn" href="https://wa.me/${WA_NUM}?text=${encodeURIComponent('Hola Javi, ¿me puedes reenviar el enlace de mis ejercicios?')}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:14px;text-decoration:none;font-weight:700">Pedir el enlace a Javi</a></div>`}else{renderCat();render()}
+if(!ADMIN&&!LOCK&&!isApp()){let s0=null;try{s0=sessionStorage.getItem('jr-wz')}catch(e){}if(!s0)wzOpen()}
 if('serviceWorker' in navigator&&/(netlify\.app|javiruizfisio\.es)$/.test(location.hostname)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 }
 </script>
