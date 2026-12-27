@@ -19,7 +19,7 @@ h1,h2,h3,p{margin:0}h1{font-size:26px;font-weight:650;letter-spacing:-.025em;lin
 .side img{height:42px;background:#fff;border-radius:8px;padding:3px 7px}
 .side .who{margin-left:auto;text-align:right;font-size:14px;line-height:1.25}.side .who button{background:none;border:0;color:#c3cce6;padding:4px 0;font-size:13px;text-decoration:underline}
 nav{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:6;padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;background:none;border:0;padding:9px 2px 8px;font-size:12px;color:var(--mut);display:grid;justify-items:center;gap:3px;font-weight:500}
+nav button{flex:1;background:none;border:0;padding:9px 0 8px;font-size:11.5px;color:var(--mut);display:grid;justify-items:center;gap:3px;font-weight:500}
 nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav button.on{color:var(--navy);font-weight:650}nav button.on svg{color:var(--or)}
 main{padding:20px 16px 110px;max-width:1080px;margin:auto}
@@ -59,6 +59,8 @@ dialog{border:0;padding:0;color:inherit;max-width:none;max-height:none}dialog::b
 #sign.done .big{font-size:min(44vw,210px);color:#fff}#sign.done .mut{color:#c3cce6}#sign.done h1{font-size:28px}
 .pips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 26px;max-width:300px}.pips i{width:20px;height:20px;border-radius:50%;border:2px solid #7f8db8}.pips .on{background:var(--or);border-color:var(--or)}
 #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:12px 18px;max-width:90vw;width:max-content;z-index:99;border:0;margin:0;inset-block-start:auto}
+.terms{max-height:44vh;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:4px 14px 14px;margin-bottom:16px}.terms h2,.doc h2{font-size:16px;margin:16px 0 3px}.terms p{font-size:15px}label.ck{display:flex;gap:10px;align-items:center;font-weight:450;font-size:15px}label.ck input{margin:0;flex:none}
+.doc{max-width:680px;margin:auto;padding:28px 20px 60px;background:#fff;min-height:100dvh}.doc img{height:70px;margin-bottom:18px}.doc p{margin-bottom:6px}
 .err{color:var(--bad);font-weight:550;font-size:15px;min-height:22px;margin:4px 0 8px}
 .gate{min-height:100dvh;background:var(--navy);display:grid;place-items:center;padding:20px}.gate form{background:#fff;border-radius:20px;padding:28px 22px;width:100%;max-width:380px}.gate img{height:78px;display:block;margin:0 auto 18px}.gate h1{font-size:23px;margin-bottom:4px}.gate p{margin-bottom:18px}
 .pin{letter-spacing:.35em;font-size:22px}
@@ -71,4 +73,4 @@ main{width:100%;padding:32px 32px 60px}.grid{gap:10px}.ev{font-size:14px;padding
 @media(prefers-reduced-motion:no-preference){#sheet[open]{animation:up .22s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(28px);opacity:0}}}
 </style></head>
 <body><div id="root"></div><dialog id="sheet"></dialog><dialog id="sign"></dialog><div id="toast" popover="manual" role="status"></div>
-<script src="app.js?v=1"></script></body></html>
+<script src="app.js?v=2"></script></body></html>
