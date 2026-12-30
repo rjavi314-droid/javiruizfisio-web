@@ -242,7 +242,7 @@ const G={};SEL.forEach(x=>{(G[x.p]=G[x.p]||[]).push(x.f+1)});
 const list=joinY(Object.entries(G).map(([p,f])=>{f.sort((a,b)=>a-b);return P[p].n.split(' (')[0]+' ('+(f.length>1?'fases '+joinY(f.map(String)):'fase '+f[0])+')'}));
 const mx=Object.values(G).some(f=>f.length>1)?' Puedes ir combinando ejercicios de esas fases, como te he explicado.':'';
 const auto=SEL.every(x=>P[x.p].tipo!=='cir'&&!P[x.p].man);
-const u=location.origin+location.pathname+'#'+SEL.map(x=>x.p+'-f'+(x.f+1)).join('+');
+const u=location.origin+location.pathname+'?p='+SEL.map(x=>x.p+'-f'+(x.f+1)).join(',');
 return SINST?`${hi} Te dejo tus ejercicios: ${list}.${mx} Ábrelo en el móvil y marca cada día lo que hagas; ${auto?'la app te pasará de fase sola cuando completes las semanas':'yo te iré diciendo cuándo pasar de fase'}: ${u}\n\n*Al abrir el enlace te saldrán unos dibujos que te explican, paso a paso, cómo instalar la app en tu móvil (1 minuto).* Después ábrela siempre desde el icono JR.`
 :`${hi} Te dejo tus nuevos ejercicios: ${list}.${mx} Aquí los tienes: ${u}\n\n*Si ya tienes la app JR en el móvil:* mantén pulsado el enlace y elige «Copiar». Abre la app JR desde su icono y pulsa «Añadir ejercicios nuevos», al final de la pantalla.`}
 function msgRev(){return 'Hola'+(SNAME.trim()?' '+SNAME.trim().split(' ')[0]:'')+', soy Javi, tu fisio. Muchas gracias por confiar en mí durante el tratamiento.\n\nSi estás contento, me ayudarías mucho dejando una reseña en Google. Solo te lleva un minuto y sirve para que otras personas me encuentren:\nhttps://www.javiruizfisio.es/resena\n\n¡Gracias!'}
@@ -283,7 +283,7 @@ ${dn?`<div class="fb"><label for="p-${k}">Dolor durante el ejercicio <span>${pn}
 ${pn>=7?`<div class="alert">Un dolor de ${pn}/10 es más de lo esperado. Para este ejercicio hoy y <a href="${wa('Hola Javi, he notado dolor '+pn+'/10 en «'+L.n+'» ('+p.n+', fase '+(cur.f+1)+').')}" target="_blank" rel="noopener">escríbeme por WhatsApp</a> (659 531 632).</div>`:''}</div>`:''}
 </div>`:''}</div>`}).join('')}
 ${evidencia(p)}
-${phaseCard()}`;
+${phaseCard()}${ADMIN?'':`<div class="card"><h4>¿Javi te ha mandado ejercicios nuevos?</h4><p class="muted" style="font-size:14px;margin:-4px 0 10px">En el WhatsApp, mantén pulsado el enlace y elige «Copiar». Después pulsa este botón.</p><button class="btn" data-addnew="1" style="width:100%;justify-content:center">Añadir ejercicios nuevos</button></div>`}`;
 }
 function evidencia(p){return `<div class="card ev" id="evidencia"><h4>En qué se basa tu programa</h4><p class="muted" style="margin-bottom:10px">Los ejercicios y la progresión por fases siguen estas guías y estudios científicos. Los vídeos son solo una demostración de cada ejercicio.</p>
 ${p.bib.map(b=>{const r=REFS[b.pm];return `<div class="ref"><span class="tipo">${esc(r.tipo)}${b.n?' · '+esc(b.n):''}</span><b>${esc(r.t)}</b><span class="cit">${esc(r.a)}. ${esc(r.j)}. ${esc(r.loc)}</span><span class="lk"><a href="https://pubmed.ncbi.nlm.nih.gov/${esc(b.pm)}/" target="_blank" rel="noopener">Ver en PubMed</a>${r.doi?` · <a href="https://doi.org/${esc(r.doi)}" target="_blank" rel="noopener">DOI</a>`:''}</span></div>`}).join('')}</div>`}
@@ -486,7 +486,12 @@ function stopTimer(){clearInterval(tick);running=null}
 const R={hoy,progreso,cita,info};
 function render(){try{GOAL=(pat()&&pat().goal)||5}catch(e){GOAL=5}R[tab]();document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab))}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;stopTimer();V.scrollTop=0;render()});
-V.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const s=st();
+function linkPlan(txt){const m=String(txt||'').match(/[?&]p=([a-z0-9,+%-]+)/i)||String(txt||'').match(/#([a-z0-9][a-z0-9,+%-]*)/i);if(!m)return '';try{return decodeURIComponent(m[1])}catch(e){return m[1]}}
+async function addNew(){let x='';try{x=await navigator.clipboard.readText()}catch(e){}
+if(!linkPlan(x)||!parseItems(linkPlan(x)).length)x=prompt('Pega aquí el enlace de tus ejercicios que te ha enviado Javi')||'';
+const it=parseItems(linkPlan(x));if(!it.length){toast('No encuentro el enlace. Cópialo del WhatsApp de Javi y vuelve a pulsar.');return}
+ST.plan=ST.plan||[];it.forEach(n=>{const o=ST.plan.find(y=>y.p===n.p);if(o)o.f=n.f;else ST.plan.push(n)});ST.pi=ST.plan.findIndex(y=>y.p===it[0].p);ST.seen=ST.seen||{};save();location.replace(location.pathname)}
+V.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.addnew){addNew();return}const s=st();
 if(t.dataset.rday!=null){const r=ST.rem,i=+t.dataset.rday;r.d=r.d.includes(i)?r.d.filter(v=>v!==i):[...r.d,i].sort();if(!r.d.length)r.d=[i];save();t.setAttribute('aria-pressed',r.d.includes(i));return}
 if(t.dataset.ics){if(!ST.rem.d.length)return;const b=new Blob([makeIcs()],{type:'text/calendar'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='recordatorio-ejercicios.ics';document.body.appendChild(a);a.click();a.remove();toast('Abre el archivo para añadirlo a tu calendario');return}
 if(t.dataset.gcal){const x=remindText(),s0=firstDate(),e=new Date(s0.getTime()+20*60000),u='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(x.t)+'&details='+encodeURIComponent(x.d)+'&dates='+icsD(s0)+'/'+icsD(e)+'&ctz=Europe/Madrid&recur='+encodeURIComponent('RRULE:FREQ=WEEKLY;BYDAY='+ST.rem.d.map(i=>RR[i]).join(',')+';COUNT='+ST.rem.d.length*12);open_(u);return}
@@ -518,7 +523,7 @@ const LOCK=!ADMIN&&!hasPlan;
 if(LOCK){document.body.classList.add('lock');const tm=document.getElementById('topsub');if(tm)tm.textContent='Tu programa de ejercicios'}
 document.getElementById('more').addEventListener('click',()=>CATS.classList.remove('mini'));
 window.__t={get cur(){return cur},get ST(){return ST},P,durW,d0,DAY,save};
-if(LOCK){V.innerHTML=`<div class="lockv"><h2>Abre el enlace de tus ejercicios</h2><p>Javi te ha enviado por WhatsApp un enlace con tu programa. Ábrelo desde ese mensaje y, después, añade la app a tu pantalla de inicio desde ahí.</p><a class="btn" href="https://wa.me/${WA_NUM}?text=${encodeURIComponent('Hola Javi, ¿me puedes reenviar el enlace de mis ejercicios?')}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:14px;text-decoration:none;font-weight:700">Pedir el enlace a Javi</a></div>`}else{renderCat();render()}
+if(LOCK){V.innerHTML=`<div class="lockv"><h2>Abre el enlace de tus ejercicios</h2><p>Javi te ha enviado por WhatsApp un enlace con tu programa. Si al abrirlo te sale esta pantalla, vuelve al WhatsApp, mantén pulsado el enlace, elige «Copiar» y pulsa aquí:</p><button class="btn" data-addnew="1" style="width:100%;justify-content:center;min-height:52px;margin-bottom:12px">Pegar mi enlace</button><a class="btn ghost" href="https://wa.me/${WA_NUM}?text=${encodeURIComponent('Hola Javi, ¿me puedes reenviar el enlace de mis ejercicios?')}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:14px;text-decoration:none;font-weight:700">Pedir el enlace a Javi</a></div>`}else{renderCat();render()}
 if(!ADMIN&&!LOCK&&!isApp()){let s0=null;try{s0=sessionStorage.getItem('jr-wz')}catch(e){}if(!s0)wzOpen()}
 if('serviceWorker' in navigator&&/(netlify\.app|javiruizfisio\.es)$/.test(location.hostname)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 }
